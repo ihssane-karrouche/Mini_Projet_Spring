@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Formulaire Intervention</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Maintenance & Interventions</h2>
+</div>
+
+<div class="container">
+
+    <h1>Formulaire Intervention</h1>
+
+    <form th:action="@{/interventions/save}"
+          th:object="${intervention}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Date ouverture :</label>
+        <input type="date" th:field="*{dateOuverture}">
+
+        <label>Date clôture :</label>
+        <input type="date" th:field="*{dateCloture}">
+
+        <label>Priorité :</label>
+        <select th:field="*{priorite}">
+            <option value="BASSE">BASSE</option>
+            <option value="MOYENNE">MOYENNE</option>
+            <option value="HAUTE">HAUTE</option>
+            <option value="CRITIQUE">CRITIQUE</option>
+        </select>
+
+        <label>Statut :</label>
+        <select th:field="*{statut}">
+            <option value="OUVERTE">OUVERTE</option>
+            <option value="EN_COURS">EN_COURS</option>
+            <option value="RESOLUE">RESOLUE</option>
+        </select>
+
+        <label>Equipement :</label>
+        <select th:field="*{equipement}">
+            <option th:each="e : ${equipements}"
+                    th:value="${e.id}"
+                    th:text="${e.code}">
+            </option>
+        </select>
+
+        <label>Technicien :</label>
+        <select th:field="*{technicien}">
+            <option th:each="t : ${techniciens}"
+                    th:value="${t.id}"
+                    th:text="${t.nom}">
+            </option>
+        </select>
+
+        <button class="btn" type="submit">
+            Enregistrer
+        </button>
+
+        <a class="btn btn-danger" th:href="@{/interventions}">
+            Annuler
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

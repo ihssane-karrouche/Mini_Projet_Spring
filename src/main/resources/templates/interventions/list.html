@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Interventions</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="header">
+    <h2>Maintenance & Interventions</h2>
+</div>
+
+<div class="container">
+
+    <h1>Liste des interventions</h1>
+
+    <a class="btn" th:href="@{/interventions/new}">
+        + Nouvelle intervention
+    </a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Date ouverture</th>
+            <th>Date clôture</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Equipement</th>
+            <th>Technicien</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="i : ${interventions}">
+            <td th:text="${i.id}"></td>
+            <td th:text="${i.dateOuverture}"></td>
+            <td th:text="${i.dateCloture}"></td>
+            <td th:text="${i.priorite}"></td>
+            <td th:text="${i.statut}"></td>
+            <td th:text="${i.equipement.code}"></td>
+            <td th:text="${i.technicien.nom}"></td>
+            <td>
+                <div class="actions">
+                    <a class="btn" th:href="@{/interventions/edit/{id}(id=${i.id})}">
+                        Modifier
+                    </a>
+
+                    <a class="btn btn-success" th:href="@{/interventions/close/{id}(id=${i.id})}">
+                        Clôturer
+                    </a>
+
+                    <a class="btn btn-danger" th:href="@{/interventions/delete/{id}(id=${i.id})}">
+                        Supprimer
+                    </a>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>
